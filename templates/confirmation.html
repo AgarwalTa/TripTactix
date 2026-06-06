@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed{% endblock %}
+
+{% block content %}
+
+<section style="max-width:720px;margin:3rem auto">
+
+  <!-- Confirmation Header -->
+  <div class="card" style="text-align:center">
+    <h2>🎉 Booking Confirmed!</h2>
+    <p class="muted-text">
+      Your trip has been successfully booked.
+    </p>
+
+    <p style="margin-top:1rem">
+      <strong>Booking ID:</strong>
+      <span style="color:#16a34a">{{ booking_id }}</span>
+    </p>
+  </div>
+
+  <!-- Email Simulation Card -->
+  <div class="card" style="text-align:center">
+    <p style="font-size:1.1rem">
+      📧 Confirmation email sent successfully
+    </p>
+    <p class="muted-text">
+      You can preview the email content anytime.
+    </p>
+
+    <a href="/email-preview" class="btn primary">
+      Preview Email
+    </a>
+  </div>
+
+  <!-- Trip Details -->
+  <div class="card">
+    <h3>Trip Details</h3>
+    <p><strong>Destination:</strong> {{ trip.destination }}</p>
+    <p><strong>Duration:</strong> {{ trip.days }} days</p>
+    <p><strong>Budget:</strong> ₹{{ session['paid_amount'] }}</p>
+  </div>
+
+  <!-- Actions -->
+  <div class="card" style="display:flex;gap:1rem;flex-wrap:wrap">
+    <a href="{{ url_for('download_ticket') }}" class="btn">
+      Download Ticket
+    </a>
+
+    <a href="/download-receipt/{{ booking_id }}" class="btn secondary">
+      Download Receipt
+    </a>
+
+    <a href="/dashboard" class="btn primary">
+      Go to Dashboard
+    </a>
+  </div>
+
+</section>
+
+<!-- Email Simulation Script -->
+<script>
+  const emailData = {
+    to: "{{ session.get('user_email', 'user@example.com') }}",
+    subject: "Your TripTactix Booking is Confirmed ✈️",
+    name: "{{ session.get('user_name', 'Traveler') }}",
+    bookingId: "{{ booking_id }}",
+    destination: "{{ trip.destination }}",
+    travelDates: "{{ trip.days }} days trip",
+    amount: "₹{{ session['paid_amount'] }}",
+    sentAt: new Date().toLocaleString()
+  };
+
+  localStorage.setItem("TripTactix_email", JSON.stringify(emailData));
+</script>
+
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ===================== -->
+<!-- HEADER -->
+<!-- ===================== -->
+<div class="travel-header">
+  <h2>✈️ Travel Control Center</h2>
+  <p>Real-time insights into trips, users, and platform activity</p>
+</div>
+
+<!-- ===================== -->
+<!-- METRICS -->
+<!-- ===================== -->
+<div class="grid-4">
+
+  <div class="card metric-card blue">
+    <h4>👥 Travelers</h4>
+    <p class="metric">{{ total_users }}</p>
+    <span class="sub">Registered users</span>
+  </div>
+
+  <div class="card metric-card green">
+    <h4>✈️ Active Trips</h4>
+    <p class="metric">{{ total_trips }}</p>
+    <span class="sub">Bookings created</span>
+  </div>
+
+  <div class="card metric-card red">
+    <h4>❌ Cancellations</h4>
+    <p class="metric">{{ cancelled_trips }}</p>
+    <span class="sub">Trips cancelled</span>
+  </div>
+
+  <div class="card metric-card yellow">
+    <h4>🟢 System</h4>
+    <div class="status-pill">Live & Stable</div>
+  </div>
+
+</div>
+
+<!-- ===================== -->
+<!-- TRAVEL INSIGHTS -->
+<!-- ===================== -->
+<div class="grid-2" style="margin-top:2rem">
+
+  <div class="card insight-card">
+    <h3>🌍 Top Destination</h3>
+    <p class="big-text">{{ top_destination or "N/A" }}</p>
+    <span class="sub">Most booked location</span>
+  </div>
+
+</div> <!-- ✅ FIXED: closed grid-2 -->
+
+<!-- ===================== -->
+<!-- ACTIONS -->
+<!-- ===================== -->
+<div class="grid-3" style="margin-top:2rem">
+
+  <div class="card action-card">
+    <h3>🧍 Users</h3>
+    <p>Manage travelers and accounts</p>
+    <a href="/admin/users" class="btn-admin btn-blue">Manage</a>
+  </div>
+
+  <div class="card action-card">
+    <h3>🧳 Trips</h3>
+    <p>Monitor bookings & journeys</p>
+    <a href="/admin/trips" class="btn-admin btn-green">Manage</a>
+  </div>
+
+  <div class="card action-card">
+    <h3>📊 Analytics</h3>
+    <p>Explore travel patterns</p>
+    <a href="/admin/analytics" class="btn-admin btn-purple">Open</a>
+  </div>
+
+</div>
+
+<!-- ===================== -->
+<!-- SYSTEM HEALTH -->
+<!-- ===================== -->
+<div class="card status-card">
+  <h3>🌤 System Health</h3>
+  <p>All travel services operational. No delays detected.</p>
+</div>
+
+<!-- ===================== -->
+<!-- STYLES -->
+<!-- ===================== -->
+<style>
+
+/* HEADER */
+.travel-header {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #22d3ee);
+  color: white;
+  box-shadow: 0 10px 25px rgba(99,102,241,0.3);
+}
+
+/* METRIC TEXT */
+.metric {
+  font-size: 2.3rem;
+  font-weight: 700;
+}
+
+.sub {
+  font-size: .8rem;
+  color: #6b7280;
+}
+
+/* BIG TEXT */
+.big-text {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* METRIC CARDS */
+.metric-card.blue {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+}
+
+.metric-card.green {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+}
+
+.metric-card.red {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+}
+
+.metric-card.yellow {
+  background: linear-gradient(135deg, #fef9c3, #fde68a);
+}
+
+/* STATUS */
+.status-pill {
+  background: #dcfce7;
+  color: #166534;
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  font-size: .85rem;
+}
+
+/* INSIGHT */
+.insight-card {
+  background: linear-gradient(135deg, #fef9c3, #fde68a);
+}
+
+/* ACTIONS */
+.action-card p {
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+/* BUTTONS */
+.btn-admin {
+  padding: .45rem .9rem;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-blue {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  color: white;
+}
+
+.btn-purple {
+  background: linear-gradient(135deg, #9333ea, #c084fc);
+  color: white;
+}
+
+/* SYSTEM */
+.status-card {
+  margin-top: 2rem;
+  background: linear-gradient(135deg, #cffafe, #a5f3fc);
+}
+
+</style>
+
+{% endblock %}

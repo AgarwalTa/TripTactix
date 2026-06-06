@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+{% block title %}Payment | TripTactix{% endblock %}
+
+{% block content %}
+
+<section class="payment-page">
+
+  <div class="card payment-header">
+    <h2>💳 Secure Payment</h2>
+    <p class="muted-text">
+      Complete your payment to confirm your booking.
+    </p>
+  </div>
+
+  <div class="card summary-card">
+    <h3>Booking Summary</h3>
+
+    <div class="summary-row">
+      <span>Destination</span>
+      <strong>{{ booking.destination }}</strong>
+    </div>
+
+    <div class="summary-row">
+      <span>Duration</span>
+      <strong>{{ booking.days }} days</strong>
+    </div>
+
+    <hr>
+
+    <div class="summary-total">
+      <span>Total Payable</span>
+      <strong>₹{{ total_amount }}</strong>
+    </div>
+
+  </div>
+
+  <div class="card payment-card">
+    <h3>Select Payment Method</h3>
+
+    <form method="POST" id="paymentForm" onsubmit="showProcessing(event)">
+
+      <div class="method-grid">
+
+        <label class="method-card">
+          <input type="radio" name="method" value="UPI" onclick="selectMethod('upi')" required>
+          <span>📱 UPI</span>
+        </label>
+
+        <label class="method-card">
+          <input type="radio" name="method" value="Card" onclick="selectMethod('card')">
+          <span>💳 Card</span>
+        </label>
+
+        <label class="method-card">
+          <input type="radio" name="method" value="NetBanking" onclick="selectMethod('netbanking')">
+          <span>🏦 Net Banking</span>
+        </label>
+
+        <label class="method-card">
+          <input type="radio" name="method" value="Offline" onclick="selectMethod('offline')">
+          <span>🏦 Offline Bank</span>
+        </label>
+
+      </div>
+
+      <!-- UPI -->
+      <div id="upi" class="pay-box">
+        <label>UPI ID</label>
+        <input type="text" placeholder="name@bank" pattern=".+@.+" />
+      </div>
+
+      <!-- Card -->
+      <div id="card" class="pay-box">
+        <p style="font-size:.9rem;color:#6b7280;">
+          You will be securely redirected to Stripe to complete payment.
+        </p>
+      </div>
+
+      <!-- Net Banking -->
+      <div id="netbanking" class="pay-box">
+        <label>Select Bank</label>
+        <select>
+          <option>HDFC Bank</option>
+          <option>ICICI Bank</option>
+          <option>SBI</option>
+          <option>Axis Bank</option>
+        </select>
+      </div>
+
+      <!-- OFFLINE -->
+      <div id="offline" class="pay-box">
+        <p>Complete payment offline:</p>
+        <ul style="margin-top:.5rem; font-size:.9rem; color:#6b7280;">
+          <li>Visit nearest bank branch</li>
+          <li>Deposit cash to TripTactix account</li>
+          <li>Request agent pickup</li>
+        </ul>
+        <p class="muted-text" style="margin-top:.5rem;">
+          Booking remains pending until verification.
+        </p>
+      </div>
+
+      <button type="submit" class="btn primary pay-btn">
+        Pay ₹{{ total_amount }}
+      </button>
+
+      <p id="processing" class="processing-text">
+        ⏳ Processing payment securely…
+      </p>
+
+    </form>
+
+  </div>
+
+  <div class="card disclaimer-card">
+    🔒 Secure payments powered by Stripe test mode. No real money is charged.
+  </div>
+
+</section>
+
+
+<!-- OTP MODAL -->
+
+<div class="modal-backdrop" id="otpModal">
+  <div class="modal-card">
+    <h3>🔐 Two-Step Verification</h3>
+    <p class="muted-text">
+      Enter the 6-digit OTP sent to your registered device.
+    </p>
+
+    <input type="text"
+           id="otpInput"
+           maxlength="6"
+           placeholder="Enter OTP"
+           class="otp-input"/>
+
+    <button class="btn primary" onclick="verifyOTP()">
+      Verify & Complete Payment
+    </button>
+
+    <p class="processing-text" id="otpProcessing">
+      Verifying OTP…
+    </p>
+  </div>
+</div>
+
+
+<script>
+function selectMethod(method) {
+  document.querySelectorAll('.pay-box')
+    .forEach(box => box.style.display = 'none');
+
+  document.getElementById(method).style.display = 'block';
+}
+
+function showProcessing(e) {
+  e.preventDefault();
+
+  const selected =
+    document.querySelector('input[name="method"]:checked');
+
+  if (!selected) {
+    alert("Please select payment method");
+    return;
+  }
+
+  const method = selected.value;
+
+  if (method === "Offline") {
+    e.target.submit();
+    return;
+  }
+
+  document.getElementById("processing").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("otpModal").style.display = "flex";
+  }, 1200);
+}
+
+function verifyOTP() {
+  const otp = document.getElementById("otpInput").value;
+
+  if (otp.length !== 6) {
+    alert("Enter valid 6 digit OTP");
+    return;
+  }
+
+  document.getElementById("otpProcessing").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("paymentForm").submit();
+  }, 1200);
+}
+</script>
+
+
+<style>
+.payment-page { max-width:640px; margin:2.5rem auto; }
+.payment-header { text-align:center; }
+.summary-card,.payment-card{ margin-top:1.5rem; }
+
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  margin:.4rem 0;
+}
+
+.summary-total{
+  display:flex;
+  justify-content:space-between;
+  font-size:1.3rem;
+  margin-top:.8rem;
+  color:#16a34a;
+}
+
+.method-grid{
+  display:grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:.8rem;
+  margin-top:1rem;
+}
+
+.method-card{
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:.9rem;
+  text-align:center;
+  cursor:pointer;
+  background:#fff;
+  transition:.2s;
+}
+
+.method-card input{ display:none; }
+
+.method-card:hover{
+  border-color:#f59e0b;
+}
+
+.method-card input:checked + span{
+  color:#f59e0b;
+  font-weight:600;
+}
+
+.pay-box{
+  display:none;
+  margin-top:1rem;
+}
+
+input,select{
+  width:100%;
+  padding:.65rem;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+  margin-top:.4rem;
+}
+
+.card-row{
+  display:flex;
+  gap:.8rem;
+  margin-top:.6rem;
+}
+
+.pay-btn{
+  margin-top:1.6rem;
+  width:100%;
+}
+
+.processing-text{
+  display:none;
+  margin-top:.8rem;
+  color:#6b7280;
+  text-align:center;
+}
+
+.disclaimer-card{
+  margin-top:1.5rem;
+  background:#f9fafb;
+  font-size:.9rem;
+  color:#6b7280;
+  text-align:center;
+}
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+}
+
+.modal-card{
+  background:#fff;
+  padding:1.8rem;
+  border-radius:16px;
+  max-width:360px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+.otp-input{
+  text-align:center;
+  letter-spacing:.4rem;
+  font-size:1.2rem;
+  margin:1rem 0;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Email Preview{% endblock %}
+
+{% block content %}
+
+<section style="max-width:760px;margin:3rem auto">
+
+  <div class="card">
+    <p><strong>From:</strong> noreply@TripTactix.com</p>
+    <p><strong>To:</strong> {{ email }}</p>
+    <p><strong>Subject:</strong> Your TripTactix Booking is Confirmed ✈️</p>
+    <p class="muted-text">Sent on: {{ sent_at }}</p>
+    <hr>
+
+```
+<p>Hi <strong>{{ name }}</strong>,</p>
+
+<p>
+  Your booking has been successfully confirmed 🎉  
+  Below are your trip and payment details:
+</p>
+
+<ul style="line-height:1.8">
+  <li><strong>Booking ID:</strong> {{ booking_id }}</li>
+  <li><strong>Destination:</strong> {{ destination }}</li>
+  <li><strong>Travel Duration:</strong> {{ days }} days</li>
+  <li><strong>Amount Paid:</strong> ₹{{ amount }}</li>
+</ul>
+
+<p>
+  We hope you have a wonderful journey with TripTactix ✨
+</p>
+
+<div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+  <a href="/download-ticket" class="btn">
+    Download Ticket
+  </a>
+
+  <a href="/download-receipt/{{ booking_id }}" class="btn secondary">
+    Download Receipt
+  </a>
+</div>
+```
+
+  </div>
+
+</section>
+
+{% endblock %}

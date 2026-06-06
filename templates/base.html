@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}TripTactix{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="{{ theme|default('sunrise') }}">
+
+    <!-- Ambient Background -->
+    <div class="bg-ambient" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar {{ nav_theme|default('nav-teal') }}">
+    <div class="nav-left"></div>
+        <h1 class="nav-brand">
+  <span class="brand-text">TripTactix</span>
+  <span class="brand-plane">✈</span>
+</h1>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+
+            {% if session.get("user_id") %}
+                <a href="/dashboard">Dashboard</a>
+                <a href="{{ url_for('my_trips') }}">My Trips</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main role="main">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <section aria-live="polite">
+              {% for category, message in messages %}
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+              {% endfor %}
+            </section>
+          {% endif %}
+        {% endwith %}
+
+        <!-- Page Content -->
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+
+            <div class="footer-brand">
+                <h3>TripTactix</h3>
+                <p>Budget-first travel planning that adapts to real-world constraints.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                {% if session.get("user_id") %}
+                    <a href="/dashboard">Dashboard</a>
+                {% endif %}
+            </div>
+
+            <div class="footer-links">
+                <h4>Account</h4>
+                {% if session.get("user_id") %}
+                    <a href="/logout">Logout</a>
+                {% else %}
+                    <a href="/login">Login</a>
+                    <a href="/register">Register</a>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 TripTactix</span>
+            <span>Travel Faster </span>
+            <span> Move Easily </span>
+            <span>Built with care ✨</span>
+        </div>
+    </footer>
+    <!-- ===================== -->
+<!-- AI CHAT FLOATING BUBBLE -->
+<!-- ===================== -->
+<div id="ai-chat-bubble" style="
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:9999;
+">
+
+  <!-- Bubble Button -->
+  <button onclick="toggleChat()" style="
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:none;
+    background:#fbbf24;
+    font-size:26px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+  ">
+    🤖
+  </button>
+
+</div>
+
+<!-- ===================== -->
+<!-- AI CHAT WINDOW -->
+<!-- ===================== -->
+<div id="ai-chat-window" style="
+  position:fixed;
+  bottom:90px;
+  right:20px;
+  width:360px;
+  height:480px;
+  background:white;
+  border-radius:16px;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+  z-index:9999;
+">
+
+  <!-- Header -->
+  <div style="
+    background:#111827;
+    color:white;
+    padding:.8rem 1rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  ">
+    <strong>TripTactix AI</strong>
+    <button onclick="toggleChat()" style="
+      background:none;
+      border:none;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+    ">✖</button>
+  </div>
+
+  <!-- Chat Content (iframe) -->
+  <iframe
+    src="/chat"
+    style="
+      flex:1;
+      border:none;
+      width:100%;
+    ">
+  </iframe>
+
+</div>
+
+<!-- ===================== -->
+<!-- CHAT TOGGLE SCRIPT -->
+<!-- ===================== -->
+<script>
+  function toggleChat() {
+    const chat = document.getElementById("ai-chat-window");
+    chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+  }
+</script>
+
+
+    <!-- Global Scripts -->
+    <script>
+        function openDeleteModal(tripId) {
+            const modal = document.getElementById("deleteModal");
+            const form = document.getElementById("deleteForm");
+
+            form.action = "/delete-trip/" + tripId;
+            modal.style.display = "flex";
+        }
+
+        function closeDeleteModal() {
+            document.getElementById("deleteModal").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>

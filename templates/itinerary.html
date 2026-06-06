@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Itinerary{% endblock %}
+
+{% block content %}
+
+<section class="itinerary-page">
+
+  <!-- Trip Header -->
+  <div class="card">
+    <h2>{{ trip.destination }}</h2>
+    <p><strong>Duration:</strong> {{ trip.days }} days</p>
+    <p><strong>Budget:</strong> ₹{{ trip.budget }}</p>
+  </div>
+
+  <!-- Day-wise Plan -->
+  <div class="card">
+    <h3>Day-wise Travel Plan</h3>
+
+    <div class="day-stack">
+
+      {% for day in range(1, trip.days | int + 1) %}
+      {% set image_day = day if day <= 4 else 4 %}
+
+      <div
+        class="day-strip"
+        style="
+          background-image:
+            linear-gradient(
+              to top,
+              rgba(0,0,0,0.6),
+              rgba(0,0,0,0.35),
+              rgba(0,0,0,0.15)
+            ),
+            url('{{ url_for('static', filename='images/itinerary/' ~ image_day ~ '.avif') }}');
+        "
+      >
+        <div class="day-content">
+
+          <h4>Day {{ day }}</h4>
+
+          {% if day == 1 %}
+            <p>Arrival, hotel check-in, and a relaxed local walk.</p>
+          {% elif day == 2 %}
+            <p>Explore popular attractions, cafés, and scenic viewpoints.</p>
+          {% elif day == 3 %}
+            <p>Culture, shopping streets, and hidden local gems.</p>
+          {% else %}
+            <p>Leisure time, souvenir shopping, and departure prep.</p>
+          {% endif %}
+
+          <span class="budget-chip">
+            Estimated spend: ₹{{ (trip.budget | int // trip.days | int) }}
+          </span>
+
+        </div>
+      </div>
+
+      {% endfor %}
+
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="card" style="display:flex;gap:1rem;flex-wrap:wrap">
+    <a href="/download_pdf" class="btn">Download Travel Brochure</a>
+    <a href="/dashboard" class="btn secondary">Back to Dashboard</a>
+  </div>
+
+  <div class="card" style="text-align:center;margin-top:2rem">
+    <a href="/booking" class="btn primary">Continue to Booking</a>
+  </div>
+
+</section>
+
+{% endblock %}

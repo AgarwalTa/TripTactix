@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+
+    <!-- HERO / HEADER -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>🌍 Welcome back</h1>
+            <p>Plan smarter. Travel better. Explore freely.</p>
+            <a href="/plan" class="btn hero-btn">Start New Trip ✈️</a>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-card">
+            <h3>✨ Trips Planned</h3>
+            <p>Track your journeys</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>💼 Bookings</h3>
+            <p>Manage your trips</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🌎 Explore</h3>
+            <p>Find new destinations</p>
+        </div>
+    </div>
+
+    <!-- MAIN CARDS -->
+    <div class="grid">
+
+        <div class="glass-card">
+            <h2>🧭 Dashboard</h2>
+            <p>Manage your trips and plan new journeys with ease.</p>
+        </div>
+
+        <div class="glass-card">
+            <h2>⚡ Quick Actions</h2>
+            <div class="actions">
+                <a href="/plan" class="btn primary-btn">Create Trip</a>
+                <a href="/my_trips" class="btn secondary-btn">My Trips</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

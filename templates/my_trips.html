@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% block title %}My Trips{% endblock %}
+
+{% block content %}
+
+<section class="my-trips-page">
+
+    <!-- HERO HEADER -->
+    <div class="trip-hero">
+        <h1>🧳 My Trips</h1>
+        <p>View, manage, or cancel your booked journeys ✨</p>
+    </div>
+
+    <!-- TRIPS GRID -->
+    <div class="trips-container">
+
+        {% if trips %}
+        <div class="trips-grid">
+
+            {% for trip in trips %}
+            <div class="trip-card {% if trip.status|lower == 'cancelled' %}cancelled{% endif %}">
+
+                <!-- HEADER -->
+                <div class="trip-header">
+                    <h3>🌍 {{ trip.destination }}</h3>
+
+                    <span class="status-badge 
+                        {% if trip.status|lower == 'confirmed' %}confirmed
+                        {% elif trip.status|lower == 'cancelled' %}cancelled
+                        {% else %}pending{% endif %}">
+                        {{ trip.status }}
+                    </span>
+                </div>
+
+                <!-- INFO -->
+                <div class="trip-info">
+                    <p>💰 ₹{{ trip.budget }}</p>
+                    <p>📅 {{ trip.days }} days</p>
+                    <p class="muted-text">Booked on {{ trip.created_at }}</p>
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="trip-actions">
+
+                    <a href="{{ url_for('download_ticket') }}" class="btn primary-btn">
+                        🎟 Ticket
+                    </a>
+
+                    {% if trip.status|lower != 'cancelled' %}
+                    <button
+                        type="button"
+                        class="btn danger-btn"
+                        onclick="openCancelModal('{{ url_for('cancel_trip', booking_id=trip.id) }}')">
+                        Cancel
+                    </button>
+                    {% endif %}
+
+                    <form method="POST" action="{{ url_for('delete_booking', booking_id=trip.id) }}">
+                        <button type="submit" class="btn secondary-btn">
+                            Delete
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <h3>🌱 No trips yet</h3>
+            <p class="muted-text">Start planning your first adventure!</p>
+            <a href="/plan" class="btn primary-btn">Plan a Trip</a>
+        </div>
+        {% endif %}
+
+    </div>
+
+</section>
+
+<!-- CANCEL MODAL -->
+<div id="cancelModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>Cancel Trip?</h3>
+        <p class="muted-text">
+            Are you sure you want to cancel this trip?  
+            Your refund will be initiated.
+        </p>
+
+        <div class="modal-actions">
+            <button class="btn secondary-btn" onclick="closeCancelModal()">
+                Keep Trip
+            </button>
+
+            <form id="cancelForm" method="post">
+                <button type="submit" class="btn danger-btn">
+                    Yes, Cancel
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+function openCancelModal(actionUrl) {
+    document.getElementById('cancelModal').style.display = 'flex';
+    document.getElementById('cancelForm').action = actionUrl;
+}
+
+function closeCancelModal() {
+    document.getElementById('cancelModal').style.display = 'none';
+}
+</script>
+
+<!-- STYLES -->
+<style>
+
+/* HERO */
+.trip-hero {
+    text-align: center;
+    margin-bottom: 25px;
+    animation: fadeIn 0.5s ease;
+}
+
+/* GRID */
+.trips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.trip-card {
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+/* HOVER */
+.trip-card:hover {
+    transform: translateY(-6px);
+}
+
+/* HEADER */
+.trip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* STATUS */
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge.confirmed {
+    background: #e6f9f0;
+    color: #00a86b;
+}
+
+.status-badge.cancelled {
+    background: #ffe6e6;
+    color: #d11a2a;
+}
+
+.status-badge.pending {
+    background: #fff4e5;
+    color: #ff9800;
+}
+
+/* INFO */
+.trip-info {
+    margin-top: 10px;
+}
+
+/* ACTIONS */
+.trip-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* BUTTONS */
+.primary-btn {
+    background: linear-gradient(135deg, #ff7a18, #ff3d00);
+    color: white;
+}
+
+.secondary-btn {
+    background: #2c3e50;
+    color: white;
+}
+
+.danger-btn {
+    background: #ff4d4d;
+    color: white;
+}
+
+.btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+}
+
+/* MODAL */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-box {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    max-width: 400px;
+}
+
+/* CANCELLED STYLE */
+.trip-card.cancelled {
+    opacity: 0.6;
+    filter: grayscale(20%);
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+</style>
+
+{% endblock %}

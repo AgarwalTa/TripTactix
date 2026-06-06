@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Booking{% endblock %}
+
+{% block content %}
+
+<section class="booking-page" style="max-width:720px;margin:2.5rem auto">
+
+  <!-- Header -->
+  <div class="card">
+    <h2>Confirm Your Booking</h2>
+    <p class="muted-text">
+      Review your trip details before proceeding to payment.
+    </p>
+  </div>
+
+  <!-- Trip Summary -->
+  <div class="card">
+    <h3>Trip Summary</h3>
+
+    <p><strong>Destination:</strong> {{ trip.destination }}</p>
+    <p><strong>Duration:</strong> {{ trip.days }} days</p>
+
+    <div style="margin-top:1rem">
+
+      <div style="display:flex;justify-content:space-between">
+        <span>Estimated Budget</span>
+        <span>₹{{ trip.budget }}</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:.4rem">
+        <span>Service Charges</span>
+        <span>₹{{ service_charge }}</span>
+      </div>
+
+      {% if voucher_data.total_discount > 0 %}
+      <div style="display:flex;justify-content:space-between;color:#16a34a;margin-top:.4rem">
+        <span>Voucher Discounts</span>
+        <span>- ₹{{ voucher_data.total_discount }}</span>
+      </div>
+      {% endif %}
+
+      <hr style="margin:1rem 0">
+
+      <div style="display:flex;justify-content:space-between;font-size:1.2rem">
+        <strong>Total Payable</strong>
+        <strong style="color:#16a34a">
+          ₹{{ total_amount }}
+        </strong>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Voucher Breakdown -->
+  {% if voucher_data.discounts %}
+  <div class="card voucher-card">
+    <h3>🎁 Applied Vouchers</h3>
+
+    <ul class="voucher-list">
+      {% for code, amount in voucher_data.discounts %}
+      <li style="display:flex;justify-content:space-between">
+        <span class="voucher-code">{{ code }}</span>
+        <span class="voucher-amount">-₹{{ amount }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="voucher-total" style="margin-top:.6rem">
+      <span>You saved</span>
+      <strong>₹{{ voucher_data.total_discount }}</strong>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Actions -->
+  <div class="card" style="display:flex;gap:1rem;flex-wrap:wrap">
+
+    <form method="POST" action="/booking">
+      <button type="submit" class="btn secondary">
+        Save Trip to Dashboard
+      </button>
+    </form>
+
+    <a href="/payment" class="btn primary">
+      Proceed to Payment
+    </a>
+
+    <a href="/itinerary" class="btn danger">
+      Cancel
+    </a>
+
+  </div>
+
+</section>
+
+{% endblock %}

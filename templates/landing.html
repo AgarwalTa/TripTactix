@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<section class="hero-smart">
+    <div class="hero-inner">
+
+        <!-- LEFT: MAIN MESSAGE -->
+        <div class="hero-main">
+            <h1>
+                Travel smarter.<br>
+                Go further.
+            </h1>
+
+            <p>
+                Budget-first travel planning that adapts to your time,
+                preferences, and real-world constraints.
+            </p>
+
+            <a href="/plan" class="btn primary">
+                Start Planning
+            </a>
+        </div>
+
+        <!-- RIGHT: INFO CARDS -->
+        <div class="hero-info">
+
+            <div class="info-card">
+                <h4>Budget-first</h4>
+                <p>No unrealistic destinations or endless browsing.</p>
+            </div>
+
+            <div class="info-card">
+                <h4>Smart suggestions</h4>
+                <p>Trips generated based on your days, budget, and style.</p>
+            </div>
+
+            <div class="info-card">
+                <h4>Save & revisit</h4>
+                <p>Keep your plans organized in one simple dashboard.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

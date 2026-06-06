@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Offline Payment | TripTactix{% endblock %}
+
+{% block content %}
+
+<section class="payment-page">
+
+  <div class="card">
+    <h2>🏦 Offline Bank Payment</h2>
+
+    <p class="muted-text">
+      Your booking has been reserved but not yet confirmed.
+    </p>
+
+    <div class="summary-row">
+      <span>Booking ID</span>
+      <strong>{{ booking_id }}</strong>
+    </div>
+
+    <hr>
+
+    <h3>Complete Payment Offline</h3>
+
+    <ul style="margin-top:1rem; color:#6b7280;">
+      <li>Visit your nearest bank branch</li>
+      <li>Deposit the amount to TripTactix account</li>
+      <li>Request an agent to collect payment</li>
+    </ul>
+    <h4 style="margin-top:1.4rem">Nearest Bank Branches</h4>
+
+{% if banks %}
+<ul class="bank-list">
+  {% for bank, addr in banks %}
+    <li>
+      <strong>{{ bank }}</strong><br>
+      <span>{{ addr }}</span>
+    </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted-text">No nearby banks found.</p>
+{% endif %}
+
+    <p class="muted-text" style="margin-top:1rem;">
+      Once payment is verified, your booking will be confirmed.
+    </p>
+
+    <a href="/my_trips" class="btn primary" style="margin-top:1.5rem;">
+      View My Trips
+    </a>
+  </div>
+
+</section>
+
+{% endblock %}

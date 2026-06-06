@@ -1,0 +1,206 @@
+{% extends "chat_base.html" %}
+{% block content %}
+
+<div style="
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  padding:1rem;
+  font-family:system-ui, -apple-system, BlinkMacSystemFont;
+">
+
+  <!-- Header -->
+  <div style="margin-bottom:.6rem">
+    <h3 style="margin:0">🤖 TripTactix AI</h3>
+    <p style="margin:.2rem 0;color:#6b7280;font-size:.8rem">
+      Your travel planning assistant
+    </p>
+  </div>
+
+  <!-- Chat Area -->
+  <div id="chat-area" style="
+    flex:1;
+    overflow-y:auto;
+    padding-right:.3rem;
+    display:flex;
+    flex-direction:column;
+    gap:.8rem;
+  ">
+
+    <!-- AI Greeting -->
+    {% if response %}
+    <div style="display:flex;justify-content:flex-start">
+      <div style="
+        background:#eef2ff;
+        color:#111827;
+        padding:.9rem 1rem;
+        border-radius:14px 14px 14px 4px;
+        max-width:90%;
+        font-size:.95rem;
+        line-height:1.4;
+        box-shadow:0 4px 12px rgba(0,0,0,.08);
+      ">
+        {{ response }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Typing Indicator -->
+    <div id="typing-indicator" style="
+      display:none;
+      font-size:.85rem;
+      color:#6b7280;
+      margin-left:.2rem;
+    ">
+      TripTactix AI is typing<span id="dots">.</span>
+    </div>
+
+  </div>
+
+  <!-- Suggestion Questions -->
+  <div style="
+    display:flex;
+    gap:.4rem;
+    flex-wrap:wrap;
+    margin:.4rem 0 .3rem;
+  ">
+    <button type="button" class="suggestion">How do I book a trip?</button>
+    <button type="button" class="suggestion">How does payment work?</button>
+    <button type="button" class="suggestion">Can I download my ticket?</button>
+    <button type="button" class="suggestion">Is internet required?</button>
+    <button type="button" class="suggestion">How is my budget calculated?</button>
+  </div>
+
+  <!-- Helper Text -->
+  <p style="
+    font-size:.75rem;
+    color:#6b7280;
+    margin:.2rem 0 .3rem;
+  ">
+    Ask about budgets, destinations, bookings, or payments ✨
+  </p>
+
+  <!-- Input -->
+  <form
+    method="POST"
+    onsubmit="return delayedSubmit()"
+    style="
+      display:flex;
+      gap:.5rem;
+      padding-top:.4rem;
+      border-top:1px solid #e5e7eb;
+    "
+  >
+
+    <input
+      id="chat-input"
+      type="text"
+      name="message"
+      required
+      autofocus
+      style="
+        flex:1;
+        min-height:44px;
+        padding:.85rem 1rem;
+        border-radius:999px;
+        border:1px solid #e5e7eb;
+        outline:none;
+        font-size:.9rem;
+      "
+    >
+
+    <button
+      type="submit"
+      style="
+        min-height:44px;
+        background:#fbbf24;
+        border:none;
+        border-radius:999px;
+        padding:0 1.2rem;
+        cursor:pointer;
+        font-weight:600;
+      "
+    >
+      Ask
+    </button>
+
+  </form>
+
+</div>
+
+<!-- ===================== -->
+<!-- Chat Logic -->
+<!-- ===================== -->
+<script>
+  const input = document.getElementById("chat-input");
+  const chatArea = document.getElementById("chat-area");
+
+  /* Rotating placeholders */
+  const placeholders = [
+    "Ask TripTactix about your next trip ✈️",
+    "Try: How does booking work?",
+    "Need help with payments or tickets?",
+    "Ask me anything about TripTactix 😊"
+  ];
+  input.placeholder = placeholders[Math.floor(Math.random() * placeholders.length)];
+
+  /* Suggestion click */
+  document.querySelectorAll(".suggestion").forEach(btn => {
+    btn.addEventListener("click", () => {
+      input.value = btn.textContent;
+      input.focus();
+    });
+  });
+
+  /* Delayed submit for AI thinking */
+  function delayedSubmit() {
+    const msg = input.value.trim();
+    if (!msg) return false;
+
+    addUserBubble(msg);
+    showTyping();
+
+    setTimeout(() => {
+      document.forms[0].submit();
+    }, 900 + Math.random() * 600);
+
+    return false;
+  }
+
+  function addUserBubble(text) {
+    const wrapper = document.createElement("div");
+    wrapper.style.display = "flex";
+    wrapper.style.justifyContent = "flex-end";
+
+    const bubble = document.createElement("div");
+    bubble.textContent = text;
+    bubble.style.background = "#fbbf24";
+    bubble.style.color = "#111827";
+    bubble.style.padding = ".85rem 1rem";
+    bubble.style.borderRadius = "14px 14px 4px 14px";
+    bubble.style.maxWidth = "90%";
+    bubble.style.fontSize = ".9rem";
+    bubble.style.boxShadow = "0 4px 12px rgba(0,0,0,.08)";
+
+    wrapper.appendChild(bubble);
+    chatArea.insertBefore(wrapper, document.getElementById("typing-indicator"));
+    chatArea.scrollTop = chatArea.scrollHeight;
+  }
+
+  function showTyping() {
+    const indicator = document.getElementById("typing-indicator");
+    indicator.style.display = "block";
+
+    let dots = document.getElementById("dots");
+    let count = 0;
+
+    window.typingInterval = setInterval(() => {
+      count = (count + 1) % 4;
+      dots.textContent = ".".repeat(count || 1);
+    }, 400);
+  }
+
+  window.onload = () => clearInterval(window.typingInterval);
+</script>
+
+{% endblock %}

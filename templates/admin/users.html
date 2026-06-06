@@ -1,0 +1,187 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Users{% endblock %}
+
+{% block content %}
+
+<!-- ===================== -->
+<!-- HEADER -->
+<!-- ===================== -->
+<div class="travel-header">
+  <h2>🧍 User Management</h2>
+  <p>Monitor travelers, activity, and account status</p>
+</div>
+
+<!-- ===================== -->
+<!-- TABLE -->
+<!-- ===================== -->
+<div class="card">
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Email</th>
+        <th class="center">Trips</th>
+        <th class="center">Status</th>
+        <th class="center">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for user in users %}
+      <tr>
+
+        <!-- USER -->
+        <td class="user-cell">
+          👤 <span class="name">{{ user.name }}</span>
+        </td>
+
+        <!-- EMAIL -->
+        <td class="email">
+          {{ user.email }}
+        </td>
+
+        <!-- TRIPS -->
+        <td class="center trips">
+          ✈️ {{ user.trip_count }}
+        </td>
+
+        <!-- STATUS -->
+        <td class="center">
+          {% if user.is_active %}
+            <span class="badge badge-green">Active</span>
+          {% else %}
+            <span class="badge badge-red">Inactive</span>
+          {% endif %}
+        </td>
+
+        <!-- ACTION -->
+        <td class="center">
+
+          {% if user.is_active %}
+            <form method="post" action="/admin/deactivate-user/{{ user.id }}">
+              <button
+                class="btn-admin btn-red"
+                onclick="return confirm('Deactivate this user?')">
+                Deactivate
+              </button>
+            </form>
+          {% else %}
+            <form method="post" action="/admin/activate-user/{{ user.id }}">
+              <button class="btn-admin btn-green">
+                Activate
+              </button>
+            </form>
+          {% endif %}
+
+        </td>
+
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="5" class="empty">
+          👀 No users found
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+
+</div>
+
+<!-- ===================== -->
+<!-- STYLES -->
+<!-- ===================== -->
+<style>
+
+/* TABLE */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.styled-table thead {
+  background: linear-gradient(135deg, #6366f1, #22d3ee);
+  color: white;
+}
+
+.styled-table th {
+  padding: 1rem;
+  font-size: .85rem;
+  text-align: left;
+}
+
+.styled-table td {
+  padding: 1rem;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* CENTER */
+.center {
+  text-align: center;
+}
+
+/* ROW HOVER */
+.styled-table tbody tr {
+  transition: 0.2s;
+}
+
+.styled-table tbody tr:hover {
+  background: rgba(99,102,241,0.05);
+}
+
+/* USER CELL */
+.user-cell .name {
+  font-weight: 600;
+}
+
+/* EMAIL */
+.email {
+  color: #374151;
+}
+
+/* TRIPS */
+.trips {
+  font-weight: 500;
+}
+
+/* BADGES */
+.badge {
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.badge-green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-red {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* BUTTONS */
+.btn-red {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  color: white;
+}
+
+/* EMPTY STATE */
+.empty {
+  text-align: center;
+  color: #9ca3af;
+  padding: 1.5rem;
+}
+
+</style>
+
+{% endblock %}

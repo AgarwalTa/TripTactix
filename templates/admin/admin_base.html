@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TripTactix Admin</title>
+
+  <style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff, #ecfeff);
+  color: #1f2937;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #0f172a, #1e293b);
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+}
+
+.sidebar h2 {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #fbbf24;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.nav a {
+  padding: .7rem 1rem;
+  border-radius: 10px;
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: .95rem;
+  transition: 0.2s;
+}
+
+.nav a:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.nav a.active {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #111827;
+  font-weight: 600;
+}
+
+.sidebar .logout {
+  margin-top: auto;
+  text-align: center;
+}
+
+.sidebar .logout a {
+  color: #f87171;
+  text-decoration: none;
+}
+
+/* ===== MAIN ===== */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  padding: 1.2rem 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.content {
+  padding: 2rem;
+}
+
+/* ===== GLOBAL CARD ===== */
+.card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* ===== GRID SYSTEM ===== */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+</style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <h2>TripTactix Admin</h2>
+
+    <nav class="nav">
+      <a href="/admin/dashboard" class="{% if request.path == '/admin/dashboard' %}active{% endif %}">Dashboard</a>
+      <a href="/admin/users" class="{% if request.path == '/admin/users' %}active{% endif %}">Users</a>
+      <a href="/admin/trips" class="{% if request.path == '/admin/trips' %}active{% endif %}">Trips</a>
+      <a href="/admin/analytics" class="{% if request.path == '/admin/analytics' %}active{% endif %}">Analytics</a>
+    </nav>
+
+    <div class="logout">
+      <a href="/admin/logout">Logout</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="header">
+      <h1>{% block title %}Admin{% endblock %}</h1>
+      <div>👤 Admin</div>
+    </div>
+
+    <div class="content">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+</body>
+</html>

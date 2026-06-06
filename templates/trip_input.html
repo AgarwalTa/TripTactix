@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Plan Trip{% endblock %}
+
+{% block content %}
+
+<section class="create-trip">
+
+  <!-- HERO -->
+  <div class="trip-hero">
+    <h1>✈️ Plan Your Journey</h1>
+    <p>Tell us your vibe, we’ll craft your perfect trip.</p>
+  </div>
+
+  <form method="post" action="/destinations" class="trip-form glass-form">
+
+    <!-- Budget -->
+    <div class="form-group">
+      <label>💰 Choose Your Budget</label>
+      <div class="option-grid">
+        <label class="option-card">
+          <input type="radio" name="budget_range" value="budget" required>
+          <span>💸 Budget</span>
+          <small>Up to ₹10k</small>
+        </label>
+
+        <label class="option-card">
+          <input type="radio" name="budget_range" value="comfort">
+          <span>🌤 Comfort</span>
+          <small>₹10k–20k</small>
+        </label>
+
+        <label class="option-card">
+          <input type="radio" name="budget_range" value="premium">
+          <span>✨ Premium</span>
+          <small>₹20k–40k</small>
+        </label>
+
+        <label class="option-card">
+          <input type="radio" name="budget_range" value="luxury">
+          <span>👑 Luxury</span>
+          <small>₹40k+</small>
+        </label>
+      </div>
+    </div>
+
+    <!-- Group -->
+    <div class="form-group">
+      <label>👥 Who’s Travelling?</label>
+      <div class="option-grid">
+        <label class="option-card"><input type="radio" name="group_type" value="solo" required> 🧍 Solo</label>
+        <label class="option-card"><input type="radio" name="group_type" value="couple"> 💑 Couple</label>
+        <label class="option-card"><input type="radio" name="group_type" value="family"> 👨‍👩‍👧 Family</label>
+        <label class="option-card"><input type="radio" name="group_type" value="friends"> 👫 Friends</label>
+      </div>
+    </div>
+
+    <!-- Days -->
+    <div class="form-group">
+      <label>📅 Trip Duration</label>
+      <input type="number" name="days" min="1" placeholder="e.g. 4" required>
+    </div>
+
+    <!-- Travel Style -->
+    <div class="form-group">
+      <label>🎯 Travel Style</label>
+      <select name="type" required>
+        <option value="relax">Relax & Recharge</option>
+        <option value="adventure">Adventure & Nature</option>
+        <option value="explore">City Explorer</option>
+        <option value="culture">Culture & Heritage</option>
+        <option value="nightlife">Nightlife & Party</option>
+      </select>
+    </div>
+
+    <!-- Hint -->
+    <div class="voucher-hint">
+      🎁 Smart discounts will be applied automatically
+    </div>
+
+    <button type="submit" class="btn generate-btn">
+      🚀 Generate My Plan
+    </button>
+
+  </form>
+
+</section>
+
+{% endblock %}

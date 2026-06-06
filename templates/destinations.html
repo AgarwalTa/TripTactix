@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Destinations{% endblock %}
+
+{% block content %}
+
+<section class="destinations-page">
+
+  <div class="card">
+    <h2>Recommended Destinations</h2>
+    <p class="muted-text">
+      These destinations fit within your selected budget and travel style.
+    </p>
+  </div>
+
+  {% if destinations %}
+  <div class="destinations">
+
+    {% for d in destinations %}
+    <div class="dest-card-wrapper">
+
+      <!-- ========= DESTINATION CARD ========= -->
+      <form method="post" action="/itinerary">
+        <input type="hidden" name="destination" value="{{ d.name }}">
+        <input type="hidden" name="budget" value="{{ d.budget }}">
+        <input type="hidden" name="days" value="{{ days }}">
+
+        <div class="dest-card"
+             style="--bg-img: url('{{ url_for('static', filename='images/' ~ d.image) }}');">
+
+          <div class="dest-content">
+            <h3>{{ d.name }}</h3>
+            <p>{{ d.country }}</p>
+
+            <p>
+              <strong>Estimated Cost:</strong>
+              ₹{{ d.budget }}
+            </p>
+
+            {% if d.budget < max_budget %}
+              <small class="muted-text">✅ Within your budget</small>
+            {% endif %}
+
+            <button type="submit" class="btn">
+              View Itinerary
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- ========= RECOMMENDATION PANEL ========= -->
+      {% set rec = DESTINATION_RECOMMENDATIONS.get(d.name) %}
+      {% if rec %}
+      <div class="card recommendation-card" style="margin-top:1rem">
+
+        <h4 style="margin-bottom:.6rem">✨ Why visit {{ d.name }}?</h4>
+
+        <!-- PLACES -->
+        <p class="muted-text"><strong>Top places to explore:</strong></p>
+        <ul style="padding-left:1.2rem; margin-bottom:1rem">
+          {% for place in rec.places %}
+          <li>{{ place }}</li>
+          {% endfor %}
+        </ul>
+
+        <!-- STAYS -->
+        <p class="muted-text"><strong>Recommended stays:</strong></p>
+
+        {% if d.budget <= 10000 %}
+          {% set tier = "budget" %}
+        {% elif d.budget <= 30000 %}
+          {% set tier = "comfort" %}
+        {% else %}
+          {% set tier = "premium" %}
+        {% endif %}
+
+        <ul style="padding-left:1.2rem">
+          {% for stay in rec.stays[tier] %}
+          <li>{{ stay }}</li>
+          {% endfor %}
+        </ul>
+
+        <small class="muted-text">
+          These are suggestions to help you plan better.
+        </small>
+
+      </div>
+      {% endif %}
+
+    </div>
+    {% endfor %}
+
+  </div>
+
+  {% else %}
+  <div class="card">
+    <p>
+      No destinations fit your current preferences.
+      Try increasing your budget range or changing travel style.
+    </p>
+  </div>
+  {% endif %}
+
+  {% if ai_flashes %}
+  <div style="margin-top:3rem">
+    <h2>AI Travel Insights</h2>
+
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:1rem;
+    ">
+      {% for flash in ai_flashes %}
+      <div style="
+        background:#f9fafb;
+        padding:1.2rem;
+        border-radius:12px;
+        border-left:4px solid #fbbf24;
+      ">
+        <h4>{{ flash.title }}</h4>
+        <p class="muted-text">{{ flash.message }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+</section>
+
+{% endblock %}

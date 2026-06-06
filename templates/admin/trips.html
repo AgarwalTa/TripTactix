@@ -1,0 +1,225 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Trips{% endblock %}
+
+{% block content %}
+
+<!-- ===================== -->
+<!-- HEADER -->
+<!-- ===================== -->
+<div class="travel-header">
+  <h2>🧳 Trip Management</h2>
+  <p>Monitor bookings, cancellations, and travel activity</p>
+</div>
+
+<!-- ===================== -->
+<!-- TABLE -->
+<!-- ===================== -->
+<div class="card">
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Traveler</th>
+        <th>Destination</th>
+        <th class="center">Budget</th>
+        <th class="center">Days</th>
+        <th class="center">Status</th>
+        <th class="center">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for trip in trips %}
+      <tr>
+
+        <td class="user-cell">
+          👤 {{ trip.name }}
+        </td>
+
+        <td class="destination">
+          🌍 {{ trip.destination }}
+        </td>
+
+        <td class="center budget">
+          ₹{{ trip.budget }}
+        </td>
+
+        <td class="center">
+          {{ trip.days }}
+        </td>
+
+        <td class="center">
+          {% if trip.status|lower == 'cancelled' %}
+            <span class="badge badge-red">Cancelled</span>
+          {% else %}
+            <span class="badge badge-green">Confirmed</span>
+          {% endif %}
+        </td>
+
+        <td class="center">
+          <button
+            class="btn-admin btn-red"
+            onclick="openModal('{{ trip.id }}')">
+            Delete
+          </button>
+        </td>
+
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" class="empty">
+          ✈️ No trips yet
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+
+</div>
+
+<!-- ===================== -->
+<!-- DELETE MODAL -->
+<!-- ===================== -->
+<div id="confirmModal" class="modal-overlay">
+
+  <div class="card modal-box">
+
+    <h3>⚠️ Confirm Deletion</h3>
+
+    <p class="muted">
+      This will permanently remove the trip booking.
+    </p>
+
+    <form id="deleteForm" method="POST">
+      <button type="submit" class="btn-admin btn-red">
+        Delete
+      </button>
+
+      <button
+        type="button"
+        class="btn-admin"
+        onclick="closeModal()">
+        Cancel
+      </button>
+    </form>
+
+  </div>
+
+</div>
+
+<!-- ===================== -->
+<!-- SCRIPT -->
+<!-- ===================== -->
+<script>
+function openModal(tripId) {
+  document.getElementById("deleteForm").action = `/admin/delete-trip/${tripId}`;
+  document.getElementById("confirmModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("confirmModal").style.display = "none";
+}
+</script>
+
+<!-- ===================== -->
+<!-- STYLES -->
+<!-- ===================== -->
+<style>
+
+/* TABLE */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.styled-table thead {
+  background: linear-gradient(135deg, #6366f1, #22d3ee);
+  color: white;
+}
+
+.styled-table th {
+  padding: 1rem;
+  font-size: .85rem;
+  text-align: left;
+}
+
+.styled-table td {
+  padding: 1rem;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* CENTER ALIGN */
+.center {
+  text-align: center;
+}
+
+/* ROW HOVER */
+.styled-table tbody tr {
+  transition: 0.2s;
+}
+
+.styled-table tbody tr:hover {
+  background: rgba(99,102,241,0.05);
+}
+
+/* DESTINATION */
+.destination {
+  font-weight: 600;
+}
+
+/* BADGES */
+.badge {
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.badge-green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-red {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* BUTTON */
+.btn-red {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+/* EMPTY STATE */
+.empty {
+  text-align: center;
+  color: #9ca3af;
+  padding: 1.5rem;
+}
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  width: 320px;
+  text-align: center;
+}
+
+.muted {
+  color: #6b7280;
+  font-size: .9rem;
+  margin: 1rem 0;
+}
+
+</style>
+
+{% endblock %}

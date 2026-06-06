@@ -1,0 +1,124 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Analytics{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div style="margin-bottom:2rem">
+  <h2 style="font-size:1.4rem">Travel Analytics</h2>
+  <p style="color:#6b7280;font-size:.95rem">
+    Insights based on user trip activity
+  </p>
+</div>
+
+<!-- STATS -->
+<div class="grid-2" style="margin-bottom:2.5rem">
+
+  <!-- AVG BUDGET -->
+  <div class="card">
+    <h3 style="color:#6b7280;font-size:.9rem">Average Budget</h3>
+    <p class="metric">
+      ₹{{ avg_budget | round(0) if avg_budget else 0 }}
+    </p>
+  </div>
+
+  <!-- INSIGHT -->
+  <div class="card">
+    <h3 style="color:#6b7280;font-size:.9rem">System Insight</h3>
+    <p style="margin-top:.6rem;color:#374151">
+      Users show clear destination preferences and booking patterns.
+    </p>
+  </div>
+
+</div>
+
+<!-- CHART -->
+<div class="card" style="margin-bottom:2.5rem">
+
+  <h3 style="margin-bottom:1rem">Trips per Destination</h3>
+
+  {% if trips_per_destination %}
+    <canvas id="tripsChart" height="120"></canvas>
+  {% else %}
+    <p style="color:#9ca3af">No data available</p>
+  {% endif %}
+
+</div>
+
+<!-- TABLE -->
+<div class="card">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Destination</th>
+        <th>Trips</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for row in trips_per_destination %}
+      <tr>
+        <td style="font-weight:600">{{ row.destination }}</td>
+        <td>{{ row.trip_count }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="2" style="text-align:center;color:#9ca3af">
+          No trip data available
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+
+</div>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% if trips_per_destination %}
+<script>
+  const labels = [
+    {% for row in trips_per_destination %}
+      "{{ row.destination }}",
+    {% endfor %}
+  ];
+
+  const data = [
+    {% for row in trips_per_destination %}
+      {{ row.trip_count }},
+    {% endfor %}
+  ];
+
+  const ctx = document.getElementById('tripsChart').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Trips',
+        data: data,
+        backgroundColor: '#2563eb',
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1 }
+        }
+      }
+    }
+  });
+</script>
+{% endif %}
+
+{% endblock %}
